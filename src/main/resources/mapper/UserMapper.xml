@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+MyBatis Mapper XML 文件
+namespace: 指定对应的 Mapper 接口全限定名
+-->
+<mapper namespace="com.lvyalong.daydreamer.mapper.UserMapper">
+
+    <!--
+    结果映射配置
+    id: 映射的唯一标识
+    type: 映射的 Java 类型，由于在 application.yml 中配置了 type-aliases-package，
+          这里可以直接使用类名而不是全限定名
+    -->
+    <resultMap id="UserResultMap" type="com.lvyalong.daydreamer.entity.User">
+        <!--
+        id: 主键字段映射
+        result: 普通字段映射
+        property: Java 实体类属性名
+        column: 数据库字段名
+        -->
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="email" column="email"/>
+        <result property="age" column="age"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 根据ID查询用户 -->
+    <select id="selectById" parameterType="Long" resultMap="UserResultMap">
+        SELECT id, username, email, age, create_time, update_time
+        FROM user
+        WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有用户 -->
+    <select id="selectAll" resultMap="UserResultMap">
+        SELECT id, username, email, age, create_time, update_time
+        FROM user
+        ORDER BY id ASC
+    </select>
+
+    <!-- 插入用户 -->
+    <insert id="insert" parameterType="com.lvyalong.daydreamer.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, email, age)
+        VALUES (#{username}, #{email}, #{age})
+    </insert>
+
+    <!-- 更新用户 -->
+    <update id="update" parameterType="com.lvyalong.daydreamer.entity.User">
+        UPDATE user
+        SET
+            username = #{username},
+            email = #{email},
+            age = #{age}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除用户 -->
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM user WHERE id = #{id}
+    </delete>
+
+    <!-- 根据条件查询用户 -->
+    <select id="selectByCondition" resultMap="UserResultMap">
+        SELECT id, username, email, age, create_time, update_time
+        FROM user
+        WHERE 1=1
+        <!-- 动态 SQL：如果 username 不为空，则添加 username 条件 -->
+        <if test="username != null and username != ''">
+            AND username LIKE CONCAT('%', #{username}, '%')
+        </if>
+        <!-- 动态 SQL：如果 email 不为空，则添加 email 条件 -->
+        <if test="email != null and email != ''">
+            AND email LIKE CONCAT('%', #{email}, '%')
+        </if>
+        ORDER BY id ASC
+    </select>
+
+</mapper>

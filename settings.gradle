@@ -1,0 +1,2 @@
+// 定义根项目名称，Gradle 会根据这个名称来构建项目
+rootProject.name = 'daydreamer'

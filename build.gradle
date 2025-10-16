@@ -1,0 +1,55 @@
+// 插件配置部分
+plugins {
+	id 'java'  // Java 项目插件，提供 Java 编译、测试等基础功能
+	id 'org.springframework.boot' version '3.1.0'  // Spring Boot 插件，提供打包、运行等功能
+	id 'io.spring.dependency-management' version '1.1.0'  // Spring 依赖管理插件，自动管理版本
+}
+
+// 项目基本信息配置
+group = 'com.lvyalong' // 项目组标识，通常使用公司域名倒写
+version = '1.0.0' // 项目版本号
+description = '白日梦想家'
+sourceCompatibility = '17' // Java 源代码兼容版本
+
+// 仓库配置，指定依赖下载地址
+repositories {
+	mavenCentral()  // 使用 Maven 中央仓库
+}
+
+// 项目依赖配置
+dependencies {
+	// Spring Boot Starter - Web 开发基础依赖
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	// 数据验证依赖，提供参数校验功能
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	// MyBatis Spring Boot Starter - 集成 MyBatis 和 Spring Boot
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.2'
+
+	// MySQL 数据库驱动
+	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	// Lombok - 编译时生成 getter、setter 等方法，简化代码
+	compileOnly 'org.projectlombok:lombok:1.18.28'
+	annotationProcessor 'org.projectlombok:lombok:1.18.28'
+
+	// 测试相关依赖
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	// H2 内存数据库，用于测试环境
+	testImplementation 'com.h2database:h2:2.2.220'
+}
+
+// 测试任务配置
+tasks.named('test') {
+	useJUnitPlatform()  // 使用 JUnit 5 平台运行测试
+}
+
+// 全局 Java 编译配置
+tasks.withType(JavaCompile) {
+	options.encoding = 'UTF-8'  // 设置源代码编码为 UTF-8
+}
+
+// 应用启动配置
+tasks.named('bootRun') {
+	// 可以在这里添加 JVM 参数，例如：systemProperty 'spring.profiles.active', 'dev'
+}
