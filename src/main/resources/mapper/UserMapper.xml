@@ -6,7 +6,7 @@
 MyBatis Mapper XML 文件
 namespace: 指定对应的 Mapper 接口全限定名
 -->
-<mapper namespace="com.lvyalong.daydreamer.mapper.UserMapper">
+<mapper namespace="com.lvyalong.daydreamer.spring.mapper.UserMapper">
 
     <!--
     结果映射配置
@@ -14,7 +14,7 @@ namespace: 指定对应的 Mapper 接口全限定名
     type: 映射的 Java 类型，由于在 application.yml 中配置了 type-aliases-package，
           这里可以直接使用类名而不是全限定名
     -->
-    <resultMap id="UserResultMap" type="com.lvyalong.daydreamer.entity.User">
+    <resultMap id="UserResultMap" type="com.lvyalong.daydreamer.spring.entity.User">
         <!--
         id: 主键字段映射
         result: 普通字段映射
@@ -44,13 +44,13 @@ namespace: 指定对应的 Mapper 接口全限定名
     </select>
 
     <!-- 插入用户 -->
-    <insert id="insert" parameterType="com.lvyalong.daydreamer.entity.User" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.lvyalong.daydreamer.spring.entity.User" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO user (username, email, age)
         VALUES (#{username}, #{email}, #{age})
     </insert>
 
     <!-- 更新用户 -->
-    <update id="update" parameterType="com.lvyalong.daydreamer.entity.User">
+    <update id="update" parameterType="com.lvyalong.daydreamer.spring.entity.User">
         UPDATE user
         SET
             username = #{username},

@@ -1,4 +1,4 @@
-package com.lvyalong.daydreamer.entity;
+package com.lvyalong.daydreamer.spring.entity;
 
 import lombok.Data;  // Lombok 注解，自动生成 getter、setter、toString 等方法
 import java.time.LocalDateTime;

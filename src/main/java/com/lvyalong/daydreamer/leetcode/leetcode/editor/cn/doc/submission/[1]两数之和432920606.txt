@@ -1,0 +1,20 @@
+class Solution {
+    
+    public static void main(String[] args) {
+    }
+
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> twoSumHashMap = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            if (twoSumHashMap.get(target - nums[i]) != null) {
+                return new int[]{i, twoSumHashMap.get(target - nums[i])};
+            }
+            twoSumHashMap.put(nums[i], i);
+        }
+        throw new IllegalArgumentException("No two sum solution");
+    }
+
+}
+
+//runtime:2 ms
+//memory:42.7 MB

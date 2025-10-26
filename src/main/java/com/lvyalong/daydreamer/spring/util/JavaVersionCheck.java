@@ -1,4 +1,4 @@
-package com.lvyalong.daydreamer.util;
+package com.lvyalong.daydreamer.spring.util;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

@@ -1,6 +1,6 @@
-package com.lvyalong.daydreamer.mapper;
+package com.lvyalong.daydreamer.spring.mapper;
 
-import com.lvyalong.daydreamer.entity.User;
+import com.lvyalong.daydreamer.spring.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

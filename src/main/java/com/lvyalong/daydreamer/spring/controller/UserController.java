@@ -1,8 +1,8 @@
-package com.lvyalong.daydreamer.controller;
+package com.lvyalong.daydreamer.spring.controller;
 
 
-import com.lvyalong.daydreamer.entity.User;
-import com.lvyalong.daydreamer.mapper.UserMapper;
+import com.lvyalong.daydreamer.spring.entity.User;
+import com.lvyalong.daydreamer.spring.mapper.UserMapper;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
